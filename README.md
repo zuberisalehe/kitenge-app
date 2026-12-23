@@ -1,5 +1,8 @@
 # Kitenge House — mfumo wa duka
 
+**Portfolio:** [Zuberisalehe](https://zuberisalehe.github.io/my-website/) · [GitHub profile](https://github.com/zuberisalehe)
+
+
 > Mfumo wa mauzo, bidhaa/stock, madeni, arifa za stock ndogo na ripoti za siku/mwezi. Unaweza kutumika kama demo kwenye kifaa kimoja au kuunganishwa na Supabase ili admin na muuzaji washirikiane data.
 
 ## Mtiririko wa kazi mtandaoni
