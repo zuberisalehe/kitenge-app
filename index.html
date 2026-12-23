@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="sw">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Kitenge House">
+  <title>Kitenge House — Usimamizi wa duka</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Kitenge House mwanzo">
+        <span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 8.5 20 3l13 5.5v15L20 37 7 23.5v-15Z"/><path d="m7 8.5 13 6 13-6M20 14.5V37M7 23.5l13-9 13 9M11 10.5l9 4 9-4M11 22l9-7.5 9 7.5M12 27l8-6 8 6"/></svg></span>
+        <span><strong>Kitenge House</strong><small>USIMAMIZI WA DUKA</small></span>
+      </a>
+
+      <div class="store-select"><span class="store-avatar">KH</span><span class="store-copy"><strong id="store-name">Duka Kuu</strong><small>Duka lako la kitenge</small></span><span class="store-chevron">⌄</span></div>
+
+      <div class="nav-label">MENYU KUU</div>
+      <nav class="nav-list" aria-label="Menyu kuu">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon" data-icon="grid"></span><span>Muhtasari</span></button>
+        <button class="nav-item" data-page="pos"><span class="nav-icon" data-icon="bag"></span><span>Mauzo ya POS</span><span class="nav-pill">POS</span></button>
+        <button class="nav-item" data-page="products"><span class="nav-icon" data-icon="cloth"></span><span>Bidhaa na stock</span></button>
+        <button class="nav-item" data-page="debts"><span class="nav-icon" data-icon="wallet"></span><span>Madeni</span><span class="nav-count" id="debt-count">0</span></button>
+        <button class="nav-item" data-page="reports"><span class="nav-icon" data-icon="chart"></span><span>Ripoti</span></button>
+      </nav>
+      <div class="nav-label nav-label-spaced">USIMAMIZI</div>
+      <nav class="nav-list" aria-label="Usimamizi">
+        <button class="nav-item" data-page="alerts"><span class="nav-icon" data-icon="bell"></span><span>Arifa</span><span class="nav-count alert-count" id="alert-count">0</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Uza kwa hatua 3</strong><p>Chagua kitenge, rekodi malipo, kisha ripoti na stock husasishwa zenyewe.</p><a href="#pos" class="panel-link" data-page="pos">Anza kuuza <span>→</span></a></div>
+        <button class="profile-button" id="profile-button"><span class="profile-avatar" id="profile-avatar">AM</span><span class="profile-meta"><strong id="profile-name">Amina M.</strong><small id="profile-role">Msimamizi</small></span><span class="profile-more">···</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Fungua menyu">☰</button>
+        <div class="breadcrumbs"><span>Duka Kuu</span><span class="crumb-sep">/</span><strong id="crumb-current">Muhtasari</strong></div>
+        <div class="topbar-actions">
+          <div class="today-chip"><span class="today-dot"></span><span id="top-date"></span></div>
+          <button class="icon-button" id="top-search" aria-label="Tafuta" title="Tafuta bidhaa"><span data-icon="search"></span></button>
+          <button class="icon-button notification-trigger" id="notification-trigger" aria-label="Arifa"><span data-icon="bell"></span><i id="bell-dot"></i></button>
+          <button class="icon-button" data-install-app aria-label="Sakinisha Kitenge House kwenye simu" title="Sakinisha app" hidden><span data-icon="download"></span></button>
+          <div class="role-wrap"><button class="role-switch" id="role-switch"><span class="role-switch-dot"></span><span id="role-label">Admin</span><span class="role-caret">⌄</span></button><div class="role-menu hidden" id="role-menu"><button data-role="admin"><strong>Msimamizi</strong><small>Dashibodi na usimamizi wote</small></button><button data-role="seller"><strong>Muuzaji</strong><small>Mauzo na bidhaa za POS</small></button></div></div>
+        </div>
+      </header>
+
+      <section class="page-content" id="page-content" aria-live="polite"></section>
+      <footer class="app-footer"><span>© <span id="footer-year"></span> Kitenge House</span><span class="footer-status"><i></i> Mfumo uko tayari</span></footer>
+    </main>
+  </div>
+  <div class="auth-root" id="auth-root" hidden></div>
+  <div id="modal-root"></div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <script src="/vendor/supabase-js-2.116.0.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

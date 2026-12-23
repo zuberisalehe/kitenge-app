@@ -1,0 +1,4 @@
+project_id = "crnfpmiovwylqplbvbxb"
+
+[functions.send-debt-notification]
+verify_jwt = true
